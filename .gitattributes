@@ -1,0 +1,2 @@
+# Split APK parts are binary: no diffs, no line-ending conversion.
+*.part_* binary

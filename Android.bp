@@ -20,7 +20,6 @@ cc_prebuilt_library_shared {
                 "proprietary/system/lib64/libcamera_algoup_jni.xiaomi.so",
             ],
             shared_libs: [
-                "libgui_shim_miuicamera",
                 "libbinder",
                 "libcamera_client",
                 "libcamera_metadata",
@@ -60,7 +59,6 @@ cc_prebuilt_library_shared {
                 "proprietary/system/lib64/libcamera_mianode_jni.xiaomi.so",
             ],
             shared_libs: [
-                "libgui_shim_miuicamera",
                 "libbinder",
                 "libcamera_client",
                 "libcamera_metadata",
@@ -153,28 +151,21 @@ cc_prebuilt_library_shared {
 }
 
 android_app_import {
-    name: "MiuiCamera",
+    name: "CameraExtensionsProxyXiaomi",
     owner: "xiaomi",
-    apk: "proprietary/system/priv-app/MiuiCamera/MiuiCamera.apk",
+    apk: "proprietary/system/app/CameraExtensionsProxyXiaomi/CameraExtensionsProxyXiaomi.apk",
     overrides: [
-        "Aperture",
-        "Snap",
-        "Camera2",
-        "GoogleCameraGo",
+        "CameraExtensionsProxy",
     ],
     certificate: "platform",
     dex_preopt: {
         enabled: false,
     },
-    privileged: true,
 }
 
-android_app_import {
-    name: "CameraExtensionsProxy",
-    owner: "xiaomi",
-    apk: "proprietary/system/app/CameraExtensionsProxy/CameraExtensionsProxy.apk",
-    certificate: "platform",
-    dex_preopt: {
-        enabled: false,
-    },
+filegroup {
+    name: "MiuiCamera-amethyst-apk",
+    srcs: [
+        "proprietary/system/priv-app/MiuiCamera/MiuiCamera.apk",
+    ],
 }
